@@ -1,0 +1,325 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.2">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;AI Resume Reviewer&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Load Tailwind CSS from CDN for easy single-file deployment --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Load Lucide icons (simple and clean) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/lucide@latest"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Set default font and background */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Inter', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #f7f9fb;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Custom scrollbar for better look */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>textarea::-webkit-scrollbar {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>textarea::-webkit-scrollbar-thumb {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #d1d5db; /* gray-300 */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 4px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Style for the review card */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.review-card {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="min-h-screen p-4 sm:p-8"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="max-w-4xl mx-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;header class="text-center mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1 class="text-4xl font-extrabold text-indigo-700 mb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;i data-lucide="scan-text" class="inline-block w-8 h-8 mr-2 -mt-1"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>AI Resume Reviewer</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-gray-600 text-lg"&gt;Paste your resume below and get instant, structured feedback from an expert career coach.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Input Area --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="input-section" class="bg-white p-6 rounded-xl review-card transition-all duration-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label for="resume-input" class="block text-lg font-semibold text-gray-800 mb-2"&gt;Paste Resume Text Here&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;textarea id="resume-input" rows="15"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>class="w-full p-4 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 transition-colors duration-200 resize-none text-sm"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>placeholder="Name: John Doe</p>
+<p class="p1">Email: john.doe@email.com</p>
+<p class="p1">Experience:</p>
+<p class="p1">Senior Developer | TechCorp | 2018 - Present</p>
+<p class="p1">- Led a team of 5 to develop a new platform, reducing latency by 30%.</p>
+<p class="p1">- Implemented a CI/CD pipeline..."</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button id="submit-button"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>class="mt-4 w-full px-6 py-3 bg-indigo-600 text-white font-bold rounded-lg hover:bg-indigo-700 transition-all duration-300 shadow-md hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50 disabled:bg-indigo-400"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>disabled</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;i data-lucide="zap" class="inline-block w-5 h-5 mr-2 -mt-1"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Get Instant Feedback</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p id="error-message" class="text-red-600 mt-2 hidden"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Loading Indicator --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="loading-indicator" class="hidden text-center mt-8 p-6 bg-yellow-100 rounded-xl review-card text-yellow-800"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;svg class="animate-spin h-6 w-6 mr-3 inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"&gt;&lt;/circle&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"&gt;&lt;/path&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Analyzing your resume... this may take a few seconds.</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Results Area --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="results-area" class="mt-8 hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Content will be injected here --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script type="module"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- API &amp; Utility Functions (Mandatory for Gemini API interaction) ---</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// NOTE: The API key is automatically provided by the environment when left as an empty string.</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const apiKey = "";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/**</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* Implements exponential backoff for API retries.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* @param {function} fn - The function to execute (e.g., fetch).</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* @param {number} maxRetries - Maximum number of retries.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* @returns {Promise&lt;Response&gt;} The final successful response.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">        </span>async function fetchWithBackoff(fn, maxRetries = 5) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>for (let attempt = 0; attempt &lt; maxRetries; attempt++) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const response = await fn();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (response.status !== 429) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>return response; // Success or non-retryable error</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// If 429, retry</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>console.warn(`Attempt ${attempt + 1}: Rate limit hit (429). Retrying in ${2 ** attempt}s...`);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} catch (error) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// For network errors (e.g., DNS, connection issues), retry.</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>console.error(`Attempt ${attempt + 1}: Network error. Retrying...`, error);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (attempt &lt; maxRetries - 1) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const delay = (2 ** attempt) * 1000;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>await new Promise(resolve =&gt; setTimeout(resolve, delay));</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>throw new Error("API request failed after multiple retries due to rate limiting or network issues.");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Core Application Logic ---</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const inputEl = document.getElementById('resume-input');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const submitBtn = document.getElementById('submit-button');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const loadingIndicator = document.getElementById('loading-indicator');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const resultsArea = document.getElementById('results-area');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const errorEl = document.getElementById('error-message');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Enable button only when there is text</p>
+<p class="p1"><span class="Apple-converted-space">        </span>inputEl.addEventListener('input', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>submitBtn.disabled = inputEl.value.trim().length &lt; 50; // Require at least a small amount of text</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>submitBtn.addEventListener('click', generateFeedback);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/**</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* Cleans the resume text and calls the Gemini API for feedback.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">        </span>async function generateFeedback() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const resumeText = inputEl.value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (resumeText.length &lt; 50) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>errorEl.textContent = "Please paste a complete resume (at least 50 characters).";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>errorEl.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// UI state changes</p>
+<p class="p1"><span class="Apple-converted-space">            </span>errorEl.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>resultsArea.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>loadingIndicator.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>submitBtn.disabled = true;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const systemPrompt = `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>You are an expert career coach and senior recruiter. Your task is to provide constructive and actionable feedback on the provided resume text.</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Do not include any conversational phrases, greetings, or conclusions.</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Analyze the resume based on content, impact, clarity, and formatting.</p>
+<p class="p1"><span class="Apple-converted-space">                </span>You MUST return the response as a single, valid JSON object, strictly following the provided schema.</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const userQuery = `Analyze the following resume text and provide structured feedback:\n\n---\n${resumeText}`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const payload = {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>contents: [{ parts: [{ text: userQuery }] }],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>systemInstruction: { parts: [{ text: systemPrompt }] },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>generationConfig: {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>responseMimeType: "application/json",</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>responseSchema: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>type: "OBJECT",</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>properties: {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>overallScore: {</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>type: "NUMBER",</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>description: "An objective score from 1 (poor) to 10 (excellent)."</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>summary: {</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>type: "STRING",</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>description: "A concise, 1-2 sentence summary of the resume's main strength and weakness."</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>improvements: {</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>type: "ARRAY",</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>description: "An array of 3-5 specific, actionable suggestions for improvement.",</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>items: { type: "STRING" }</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>formattingFeedback: {</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>type: "STRING",</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>description: "Specific advice on length, readability, and formatting/layout best practices."</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>required: ["overallScore", "summary", "improvements", "formattingFeedback"]</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const response = await fetchWithBackoff(() =&gt; fetch(`${API_URL}?key=${apiKey}`, {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>method: 'POST',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>headers: { 'Content-Type': 'application/json' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>body: JSON.stringify(payload)</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!response.ok) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>throw new Error(`HTTP error! status: ${response.status}`);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const result = await response.json();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const jsonText = result.candidates?.[0]?.content?.parts?.[0]?.text;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!jsonText) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>throw new Error("The API returned an empty or malformed response.");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const feedback = JSON.parse(jsonText);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>renderFeedback(feedback);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>} catch (error) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>console.error("Feedback generation failed:", error);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>errorEl.textContent = `Sorry, the AI review failed. Error: ${error.message}`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>errorEl.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} finally {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>loadingIndicator.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>submitBtn.disabled = false;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Re-enable button after 2 seconds to prevent rapid requests</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setTimeout(() =&gt; { submitBtn.disabled = inputEl.value.trim().length &lt; 50; }, 2000);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/**</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* Renders the structured feedback object into the results area.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* @param {object} feedback - The parsed JSON feedback object.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderFeedback(feedback) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const score = feedback.overallScore;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let scoreColor = 'text-gray-500';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let iconName = 'alert-triangle';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (score &gt;= 8) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>scoreColor = 'text-green-600';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>iconName = 'check-circle';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (score &gt;= 5) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>scoreColor = 'text-yellow-600';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>iconName = 'alert-circle';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>scoreColor = 'text-red-600';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>iconName = 'x-circle';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const htmlContent = `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="bg-white p-6 rounded-xl review-card border-t-4 border-indigo-600"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-3xl font-bold text-gray-800 mb-6 flex items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i data-lucide="award" class="w-7 h-7 mr-2 text-indigo-600"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>Review Complete</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/h2&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Overall Score --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="mb-6 p-4 bg-indigo-50 border-l-4 border-indigo-500 rounded-lg flex justify-between items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="text-lg font-medium text-gray-700"&gt;Overall Impact Score (1-10)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="text-5xl font-extrabold ${scoreColor}"&gt;${score}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Summary --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-xl font-semibold text-gray-800 mb-2 flex items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;i data-lucide="message-square" class="w-5 h-5 mr-2 text-indigo-500"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>Quick Summary</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-gray-600 bg-gray-50 p-3 rounded-lg border border-gray-200"&gt;${feedback.summary}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Key Improvements --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-xl font-semibold text-gray-800 mb-3 flex items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;i data-lucide="lightbulb" class="w-5 h-5 mr-2 text-yellow-500"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>Actionable Improvements</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;ul class="space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>${feedback.improvements.map(item =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;li class="flex items-start text-gray-700 bg-white p-3 rounded-lg border border-gray-200 shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;i data-lucide="${iconName}" class="w-5 h-5 mr-3 mt-1 flex-shrink-0 ${scoreColor}"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span&gt;${item}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>`).join('')}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Formatting Advice --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-xl font-semibold text-gray-800 mb-3 flex items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;i data-lucide="layout-list" class="w-5 h-5 mr-2 text-sky-500"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>Formatting &amp; Clarity</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="text-gray-600 bg-sky-50 p-4 rounded-lg border border-sky-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>${feedback.formattingFeedback}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>resultsArea.innerHTML = htmlContent;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>resultsArea.classList.remove('hidden');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Re-render Lucide icons</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lucide.createIcons();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Scroll to results</p>
+<p class="p1"><span class="Apple-converted-space">            </span>resultsArea.scrollIntoView({ behavior: 'smooth' });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Initialize Lucide icons on load (for the header)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>window.onload = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">             </span>lucide.createIcons();</p>
+<p class="p1"><span class="Apple-converted-space">             </span>// Check if input has initial content to enable button</p>
+<p class="p1"><span class="Apple-converted-space">             </span>if (inputEl.value.trim().length &gt;= 50) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>submitBtn.disabled = false;</p>
+<p class="p1"><span class="Apple-converted-space">             </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
